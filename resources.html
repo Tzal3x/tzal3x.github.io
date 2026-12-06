@@ -1,138 +1,92 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <title>Resources & Good reads | Alex Tzimas</title>
-        <link rel="stylesheet" href="terminal.min.css" />
-        <link rel="stylesheet" href="style.css" />
-        <!-- Theme: apply the saved choice before first paint (no flash),
-             then theme.js adds the system/light/dark control to the nav. -->
-        <script>
-            (function () {
-                try {
-                    var t = localStorage.getItem("theme");
-                    document.documentElement.dataset.theme =
-                        t === "light" || t === "dark" ? t : "system";
-                } catch (e) {
-                    document.documentElement.dataset.theme = "system";
-                }
-            })();
-        </script>
-        <script src="theme.js" defer></script>
-        <link rel="icon" href="favicon.svg" />
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta
-            name="description"
-            content="Favourite resources and good reads collected by Alex Tzimas."
-        />
-        <link rel="canonical" href="https://tzal3x.github.io/resources.html" />
+<head>
+    <title>Resources & Good reads | Alex Tzimas</title>
+    <link rel="preload" href="fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/jetbrains-mono-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Theme: apply the saved choice before first paint (no flash),
+         then theme.js wires the sys/light/dark control in the nav. -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                document.documentElement.dataset.theme =
+                    t === "light" || t === "dark" ? t : "system";
+            } catch (e) {
+                document.documentElement.dataset.theme = "system";
+            }
+        })();
+    </script>
+    <script src="theme.js" defer></script>
+    <link rel="icon" href="favicon.svg" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Favourite resources and good reads collected by Alex Tzimas." />
+    <link rel="canonical" href="https://tzal3x.github.io/resources.html" />
 
-        <!-- Open Graph / social sharing -->
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Alex Tzimas" />
-        <meta property="og:title" content="Resources & Good reads | Alex Tzimas" />
-        <meta
-            property="og:description"
-            content="Favourite resources and good reads collected by Alex Tzimas."
-        />
-        <meta property="og:url" content="https://tzal3x.github.io/resources.html" />
-        <meta
-            property="og:image"
-            content="https://tzal3x.github.io/images/og-card.png"
-        />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta
-            property="og:image:alt"
-            content="Alex Tzimas — Software Engineer, Zurich, Switzerland"
-        />
-        <meta property="og:locale" content="en_US" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Resources & Good reads | Alex Tzimas" />
-        <meta
-            name="twitter:description"
-            content="Favourite resources and good reads collected by Alex Tzimas."
-        />
-        <meta
-            name="twitter:image"
-            content="https://tzal3x.github.io/images/og-card.png"
-        />
-    </head>
-    <body>
-        <a class="skip-link" href="#main">Skip to content</a>
-        <div class="root">
-            <header>
-                <img
-                    class="profile-photo"
-                    src="images/me-gbc-filter.png"
-                    alt="Alex Tzimas"
-                    width="120"
-                    height="120"
-                />
-                <h1 class="terminal-prompt">Alex Tzimas</h1>
-            </header>
-            <div class="container">
-                <nav aria-label="Primary">
-                    <ul>
-                        <!-- TODO - include CV too! -->
-                        <li><a href="./index.html">Home</a></li>
-                        <li><a href="./about.html">About Me</a></li>
-                        <li>
-                            <a href="./resources.html" aria-current="page"
-                                >Resources & Good reads</a
-                            >
-                        </li>
-                    </ul>
-                </nav>
+    <!-- Open Graph / social sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Alex Tzimas" />
+    <meta property="og:title" content="Resources & Good reads | Alex Tzimas" />
+    <meta property="og:description" content="Favourite resources and good reads collected by Alex Tzimas." />
+    <meta property="og:url" content="https://tzal3x.github.io/resources.html" />
+    <meta property="og:image" content="https://tzal3x.github.io/images/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Alex Tzimas — Software Engineer, Zurich, Switzerland" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Resources & Good reads | Alex Tzimas" />
+    <meta name="twitter:description" content="Favourite resources and good reads collected by Alex Tzimas." />
+    <meta name="twitter:image" content="https://tzal3x.github.io/images/og-card.png" />
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="sitewrap">
+        <nav class="topnav" aria-label="Primary">
+            <a href="./index.html" class="brand">~/alex-tzimas</a>
+            <a href="./index.html" class="nlink">home</a>
+            <a href="./about.html" class="nlink">about</a>
+            <a href="./resources.html" class="nlink" aria-current="page">resources</a>
+            <div class="tt" role="group" aria-label="Color theme">
+                <button type="button" data-theme-value="system">sys</button>
+                <button type="button" data-theme-value="light">light</button>
+                <button type="button" data-theme-value="dark">dark</button>
             </div>
-            <main id="main" class="sections-grid container">
-                <div class="wrapper">
-                    <section>
-                        <h2 class="intro-title">Favourite resources</h2>
-                        <p>
-                            These are some of my favourite resources that I use frequently,
-                            but also some good reads that I've found and revisit from time to time.
-                            They contain not only informative, but also entertaining material.
-                        </p>
-                        <ol class="resource-list">
-                            <li>
-                                Paul Graham's <a href="http://paulgraham.com/articles.html">Essays</a>.
-                                Especially the <a href="https://paulgraham.com/selfindulgence.html">"how to lose time and money"</a>
-                                was an eye-opener for me.
-                            </li>
-                            <li>
-                                <a href="https://www.aprilcools.club/">April Cool's Club</a>: Every year, a participant produces
-                                genuine content that's very different from their normal produced content.
-                                As an example, this is a great debugging story: <a href="https://predr.ag/blog/wifi-only-works-when-its-raining/">The Wi-Fi only works when it's raining</a>.
-                            </li>
-                            <li>
-                                <a href="https://www.thoughtworks.com/radar">Technology radar</a>: Discover emerging tools in the software industry.
-                                Each tool has been classified by the community depending on the maturity and adoption level it has
-                                reached. It's a good point of reference for our hype-driven era.
-                            </li>
-                            <li>
-                                <a href="https://grugbrain.dev/">The Grug Brained Developer</a>: Grug brain forgets, so grug brain writes.
-                                Grug gives advice, so young grugs get programmer wisdom.
-                            </li>
-                            <li>
-                                <a href="https://jvns.ca/blog/2023/10/06/new-talk--making-hard-things-easy/">Making hard things easy</a>: Julia's approach to improving oneself to their craft.
-                            </li>
-                            <li>
-                                <a href="https://htmx.org/essays/#memes">HTMX memes</a>: Hopefully this triggers you to learn more about HATEOAS.
-                            </li>
-                            <li>
-                                <a href="https://news.ycombinator.com/news">YCombinator's hacker news</a>: An all-time classic blog to delve into.
-                            </li>
-                            <li>
-                                <a href="https://aethermug.com/posts/language-is-a-bottleneck-for-thought">Language is a Bottleneck for Thought</a>: The definitive case in favor of headjacks?
-                            </li>
-                        </ol>
-                    </section>
-                </div>
-            </main>
-            <footer>
-                <p>&copy; Alex Tzimas 2026</p>
-            </footer>
-        </div>
-    </body>
+        </nav>
+        <header class="masthead">
+            <figure class="blueprint duotone">
+                <img src="images/me-gbc-filter.webp" alt="Alex Tzimas" width="128" height="128" fetchpriority="high" />
+                <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            </figure>
+            <div>
+                <div class="prompt">$ whoami<span class="caret"></span></div>
+                <h1>Alex Tzimas</h1>
+                <div class="sub">software engineer &middot; zurich, switzerland</div>
+            </div>
+        </header>
+        <hr class="mastrule" />
+        <main id="main">
+
+<section>
+    <div class="kicker">01 &middot; resources &amp; good reads</div>
+    <hr class="rule" />
+    <p class="sectionnote">These are some of my favourite resources that I use frequently, but also some good reads that I've found and revisit from time to time. They contain not only informative, but also entertaining material.</p>
+    <ol class="reslist">
+        <li><span class="resnum">01</span><div>Paul Graham's <a href="http://paulgraham.com/articles.html">Essays</a>. Especially the <a href="https://paulgraham.com/selfindulgence.html">"how to lose time and money"</a> was an eye-opener for me.</div></li>
+        <li><span class="resnum">02</span><div><a href="https://www.aprilcools.club/">April Cool's Club</a>: Every year, a participant produces genuine content that's very different from their normal produced content. As an example, this is a great debugging story: <a href="https://predr.ag/blog/wifi-only-works-when-its-raining/">The Wi-Fi only works when it's raining</a>.</div></li>
+        <li><span class="resnum">03</span><div><a href="https://www.thoughtworks.com/radar">Technology radar</a>: Discover emerging tools in the software industry. Each tool has been classified by the community depending on the maturity and adoption level it has reached. It's a good point of reference for our hype-driven era.</div></li>
+        <li><span class="resnum">04</span><div><a href="https://grugbrain.dev/">The Grug Brained Developer</a>: Grug brain forgets, so grug brain writes. Grug gives advice, so young grugs get programmer wisdom.</div></li>
+        <li><span class="resnum">05</span><div><a href="https://jvns.ca/blog/2023/10/06/new-talk--making-hard-things-easy/">Making hard things easy</a>: Julia's approach to improving oneself to their craft.</div></li>
+        <li><span class="resnum">06</span><div><a href="https://htmx.org/essays/#memes">HTMX memes</a>: Hopefully this triggers you to learn more about HATEOAS.</div></li>
+        <li><span class="resnum">07</span><div><a href="https://news.ycombinator.com/news">YCombinator's hacker news</a>: An all-time classic blog to delve into.</div></li>
+        <li><span class="resnum">08</span><div><a href="https://aethermug.com/posts/language-is-a-bottleneck-for-thought">Language is a Bottleneck for Thought</a>: The definitive case in favor of headjacks?</div></li>
+    </ol>
+</section>
+        </main>
+        <footer class="sitefooter">&copy; Alex Tzimas 2026</footer>
+    </div>
+</body>
 </html>

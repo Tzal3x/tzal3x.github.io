@@ -1,311 +1,173 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <title>Cutting $350K/year in hosting costs | Alex Tzimas</title>
-        <link rel="stylesheet" href="terminal.min.css" />
-        <link rel="icon" href="favicon.svg" />
-        <link rel="stylesheet" href="style.css" />
-        <!-- Theme: apply the saved choice before first paint (no flash),
-             then theme.js adds the system/light/dark control to the nav. -->
-        <script>
-            (function () {
-                try {
-                    var t = localStorage.getItem("theme");
-                    document.documentElement.dataset.theme =
-                        t === "light" || t === "dark" ? t : "system";
-                } catch (e) {
-                    document.documentElement.dataset.theme = "system";
-                }
-            })();
-        </script>
-        <script src="theme.js" defer></script>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta
-            name="description"
-            content="How we reduced the estimated hosting costs of a Kubernetes cluster before a major launch."
-        />
-        <link
-            rel="canonical"
-            href="https://tzal3x.github.io/article_2_hosting_cost.html"
-        />
-
-        <!-- Open Graph / social sharing -->
-        <meta property="og:type" content="article" />
-        <meta property="og:site_name" content="Alex Tzimas" />
-        <meta
-            property="og:title"
-            content="Cutting $350K/year in hosting costs"
-        />
-        <meta
-            property="og:description"
-            content="How we reduced the estimated hosting costs of a Kubernetes cluster before a major launch."
-        />
-        <meta
-            property="og:url"
-            content="https://tzal3x.github.io/article_2_hosting_cost.html"
-        />
-        <meta
-            property="og:image"
-            content="https://tzal3x.github.io/images/og-card.png"
-        />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta
-            property="og:image:alt"
-            content="Alex Tzimas — Software Engineer, Zurich, Switzerland"
-        />
-        <meta property="article:published_time" content="2025-08-01" />
-        <meta property="og:locale" content="en_US" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-            name="twitter:title"
-            content="Cutting $350K/year in hosting costs"
-        />
-        <meta
-            name="twitter:description"
-            content="How we reduced the estimated hosting costs of a Kubernetes cluster before a major launch."
-        />
-        <meta
-            name="twitter:image"
-            content="https://tzal3x.github.io/images/og-card.png"
-        />
-
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "BlogPosting",
-                "headline": "Cutting $350K/year in hosting costs",
-                "description": "How we reduced the estimated hosting costs of a Kubernetes cluster before a major launch.",
-                "image": "https://tzal3x.github.io/images/me-gbc-filter.png",
-                "datePublished": "2025-08-01",
-                "mainEntityOfPage": "https://tzal3x.github.io/article_2_hosting_cost.html",
-                "author": {
-                    "@type": "Person",
-                    "name": "Alex Tzimas",
-                    "url": "https://tzal3x.github.io/about.html"
-                }
+<head>
+    <title>Cutting $350K/year in hosting costs | Alex Tzimas</title>
+    <link rel="preload" href="fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/jetbrains-mono-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Theme: apply the saved choice before first paint (no flash),
+         then theme.js wires the sys/light/dark control in the nav. -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                document.documentElement.dataset.theme =
+                    t === "light" || t === "dark" ? t : "system";
+            } catch (e) {
+                document.documentElement.dataset.theme = "system";
             }
-        </script>
-    </head>
-    <body>
-        <a class="skip-link" href="#main">Skip to content</a>
-        <div class="root">
-            <header>
-                <img
-                    class="profile-photo"
-                    src="images/me-gbc-filter.png"
-                    alt="Alex Tzimas"
-                    width="120"
-                    height="120"
-                />
-                <h1 class="terminal-prompt">Alex Tzimas</h1>
-            </header>
-            <div class="container">
-                <nav aria-label="Primary">
-                    <ul>
-                        <!-- TODO - include CV too! -->
-                        <li><a href="./index.html">Home</a></li>
+        })();
+    </script>
+    <script src="theme.js" defer></script>
+    <link rel="icon" href="favicon.svg" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="How we reduced the estimated hosting costs of a Kubernetes cluster before a major launch." />
+    <link rel="canonical" href="https://tzal3x.github.io/article_2_hosting_cost.html" />
 
-                        <li><a href="./about.html">About Me</a></li>
+    <!-- Open Graph / social sharing -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Alex Tzimas" />
+    <meta property="og:title" content="Cutting $350K/year in hosting costs | Alex Tzimas" />
+    <meta property="og:description" content="How we reduced the estimated hosting costs of a Kubernetes cluster before a major launch." />
+    <meta property="og:url" content="https://tzal3x.github.io/article_2_hosting_cost.html" />
+    <meta property="og:image" content="https://tzal3x.github.io/images/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Alex Tzimas — Software Engineer, Zurich, Switzerland" />
+    <meta property="article:published_time" content="2025-08-01" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cutting $350K/year in hosting costs | Alex Tzimas" />
+    <meta name="twitter:description" content="How we reduced the estimated hosting costs of a Kubernetes cluster before a major launch." />
+    <meta name="twitter:image" content="https://tzal3x.github.io/images/og-card.png" />
 
-                        <!-- TODO -->
-                        <li>
-                            <a href="./resources.html"
-                                >Resources & Good reads</a
-                            >
-                        </li>
-                    </ul>
-                </nav>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Cutting $350K/year in hosting costs",
+    "description": "How we reduced the estimated hosting costs of a Kubernetes cluster before a major launch.",
+    "image": "https://tzal3x.github.io/images/me-gbc-filter.png",
+    "datePublished": "2025-08-01",
+    "mainEntityOfPage": "https://tzal3x.github.io/article_2_hosting_cost.html",
+    "author": {
+        "@type": "Person",
+        "name": "Alex Tzimas",
+        "url": "https://tzal3x.github.io/about.html"
+    }
+}
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="sitewrap">
+        <nav class="topnav" aria-label="Primary">
+            <a href="./index.html" class="brand">~/alex-tzimas</a>
+            <a href="./index.html" class="nlink" aria-current="page">home</a>
+            <a href="./about.html" class="nlink">about</a>
+            <a href="./resources.html" class="nlink">resources</a>
+            <div class="tt" role="group" aria-label="Color theme">
+                <button type="button" data-theme-value="system">sys</button>
+                <button type="button" data-theme-value="light">light</button>
+                <button type="button" data-theme-value="dark">dark</button>
             </div>
-            <main id="main" class="article-body container">
-                <h2 class="article-title">
-                    Cutting <span style="color: red;">$350K</span>/year in hosting costs
-                </h2>
-                <h3>
-                    TL;DR
-                </h3>
-                <p>
-                   This is a short story about how we managed to reduce the estimated hosting costs of a Kubernetes cluster,
-                   just before going live in production. In short, we had to resolve a memory leak issue and migrate
-                   the HTTP server framework (from <a href="https://nextjs.org/docs/pages/building-your-application/routing/api-routes">Next.js routes</a> to a <a href="https://bun.com/docs/api/http">Bun server</a>).
-                </p>
-                <h3>
-                   About the project
-                </h3>
-                <p>
-                    This story takes place during the <a href="https://academy.binance.com/en/glossary/mainnet">mainnet-launch</a> period of
-                    <a href="https://www.walrus.xyz">Walrus</a> and <a href="https://github.com/mystenLabs/walrus-sites">Walrus Sites</a>,
-                    in early March 2025.
-                    <ul>
-                        <li>Walrus is a decentralized storage solution. Think of it like Google Cloud Storage or Amazon S3, but "shards" of your files
-                        are distributed across multiple servers, competing with <a href="http://arweave.org">Arweave</a> and <a href="http://ipfs.tech">IPFS</a>.</li>
-                        <br>
-                        <li>Walrus Sites is a website hosting solution whose main principle is that file resources (JS, CSS, HTML)
-                        are saved on Walrus.</li>
-                    </ul>
-                    These websites are accessed through "portals" that translate user requests into HTTP calls to Walrus.
-                    For example, <code>https://wal.app</code> is the domain of the server portal. If you need to access your site,
-                    you would request <code>https://name-of-your-site.wal.app</code>. This way, the <code>wal.app</code> portal will
-                    fetch the <code>name-of-your-site</code> resources and serve them to the end user.
-                    <br>
-                    My colleagues and I were responsible for building the core features of the product, as well as optimizing both speed
-                    (increasing requests per second) and reducing cost.
-                    Let's explore how things turned out.
-                </p>
-                <h3>
-                    Ready, set... wait! Can we even launch?
-                </h3>
-                <p>
-                    At that time, we were three weeks away from launching on mainnet. This would mean
-                    an exponential increase in traffic.
-                    <br>
-                    We thought we were ready until the frontend of a famous NFT airdrop was hosted on our (at the time) live Walrus Sites testnet (staging) portal. Airdrops in general are infamous for
-                    creating traffic spikes, and this was no exception. Our portal was flooded with requests,
-                    until it became unresponsive. Users were not very happy, nor were stakeholders.
-                    <br>
-                </p>
-                <h3>
-                    The two culprits
-                </h3>
-                <p>
-                    During the post-mortem, we took a look at the charts inside our Kubernetes cluster.
-                    The results were the following:
-                </p>
-                <ol>
-                    <li>During the airdrop, which lasted one day, we received approximately 113K requests.
-                        At the peak of the event, we had 180 req/sec, and things started looking bad at around 100 req/sec.
-                        We had three Kubernetes pods then, which means 33 req/sec were enough to overload a single pod.
-                    </li>
-                    <br>
-                    <li>Looking at the memory usage of each container, the amount of RAM used was only increasing despite the load,
-                    	which is a bad sign for memory leaks.</li>
-                </ol>
-                <p>
-                    After the incident, we made some adjustments and scaled out to 15 pods per region, which is 45 pods in total.
-                    Each Kubernetes node could take about 12-16 pods, which meant we were able to handle 150 req/sec
-                    in each region for the time being.
-                    <br>
-                    But this was not enough. When Walrus Sites became popular, those numbers were not enough to handle future -unforgiving-
-                    airdrops. To provision the cluster to serve 1500 req/sec, we would need to spin up 30 Kubernetes nodes,
-                    <b>costing $30k per month</b>.
-                    <br>
-                    Evidently, we needed to move fast and fix things.
-                </p>
-                <h3>
-                    Fixing the memory leak
-                </h3>
-                <p>
-                    To fix a memory leak, you first need to understand what it is.
-                    By definition, memory leaks occur when a program allocates memory but fails to release it after use.
-                    Most of you might know this term from C or C++, since those languages don't have a <a href="https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)">garbage collector (GC)</a>.
-                    But in our case, we were using a JavaScript runtime, which does implement it.
-                    So why was it possible to have a memory leak here?
-                    <br>
-                    The fact that high-level languages have GC is a frequent source of confusion: it can give developers the false impression that
-                    they don't need to worry about memory management.
-                </p>
+        </nav>
+        <header class="masthead">
+            <figure class="blueprint duotone">
+                <img src="images/me-gbc-filter.webp" alt="Alex Tzimas" width="128" height="128" fetchpriority="high" />
+                <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            </figure>
+            <div>
+                <div class="prompt">$ whoami<span class="caret"></span></div>
+                <h1>Alex Tzimas</h1>
+                <div class="sub">software engineer &middot; zurich, switzerland</div>
+            </div>
+        </header>
+        <hr class="mastrule" />
+        <main id="main">
 
-                <p>But they do. The reason is <em>lingering references</em>. Let me explain:</p>
+<a class="backlink" href="./index.html">&larr; all articles</a>
+<div class="artdate">Aug. 2025 &middot; ~6 min read</div>
+<h1 class="arttitle">Cutting $350K/year in hosting costs</h1>
+<hr class="artrule" />
+<div class="prose">
+<h3>TL;DR</h3>
+<p>This is a short story about how we managed to reduce the estimated hosting costs of a Kubernetes cluster, just before going live in production. In short, we had to resolve a memory leak issue and migrate the HTTP server framework (from <a href="https://nextjs.org/docs/pages/building-your-application/routing/api-routes">Next.js routes</a> to a <a href="https://bun.com/docs/api/http">Bun server</a>).</p>
+<h3>About the project</h3>
+<p>This story takes place during the <a href="https://academy.binance.com/en/glossary/mainnet">mainnet-launch</a> period of <a href="https://www.walrus.xyz">Walrus</a> and <a href="https://github.com/mystenLabs/walrus-sites">Walrus Sites</a>, in early March 2025.</p>
+<ul>
+<li>Walrus is a decentralized storage solution. Think of it like Google Cloud Storage or Amazon S3, but "shards" of your files are distributed across multiple servers, competing with <a href="http://arweave.org">Arweave</a> and <a href="http://ipfs.tech">IPFS</a>.</li>
+<li>Walrus Sites is a website hosting solution whose main principle is that file resources (JS, CSS, HTML) are saved on Walrus.</li>
+</ul>
+<p>These websites are accessed through "portals" that translate user requests into HTTP calls to Walrus. For example, <code>https://wal.app</code> is the domain of the server portal. If you need to access your site, you would request <code>https://name-of-your-site.wal.app</code>. This way, the <code>wal.app</code> portal will fetch the <code>name-of-your-site</code> resources and serve them to the end user. My colleagues and I were responsible for building the core features of the product, as well as optimizing both speed (increasing requests per second) and reducing cost. Let's explore how things turned out.</p>
+<h3>Ready, set... wait! Can we even launch?</h3>
+<p>At that time, we were three weeks away from launching on mainnet. This would mean an exponential increase in traffic. We thought we were ready until the frontend of a famous NFT airdrop was hosted on our (at the time) live Walrus Sites testnet (staging) portal. Airdrops in general are infamous for creating traffic spikes, and this was no exception. Our portal was flooded with requests, until it became unresponsive. Users were not very happy, nor were stakeholders.</p>
+<h3>The two culprits</h3>
+<p>During the post-mortem, we took a look at the charts inside our Kubernetes cluster. The results were the following:</p>
+<ol>
+<li>During the airdrop, which lasted one day, we received approximately 113K requests. At the peak of the event, we had 180 req/sec, and things started looking bad at around 100 req/sec. We had three Kubernetes pods then, which means 33 req/sec were enough to overload a single pod.</li>
+<li>Looking at the memory usage of each container, the amount of RAM used was only increasing despite the load, which is a bad sign for memory leaks.</li>
+</ol>
+<p>After the incident, we made some adjustments and scaled out to 15 pods per region, which is 45 pods in total. Each Kubernetes node could take about 12-16 pods, which meant we were able to handle 150 req/sec in each region for the time being. But this was not enough. When Walrus Sites became popular, those numbers were not enough to handle future -unforgiving- airdrops. To provision the cluster to serve 1500 req/sec, we would need to spin up 30 Kubernetes nodes, <span class="em-accent">costing $30k per month</span>. Evidently, we needed to move fast and fix things.</p>
+<h3>Fixing the memory leak</h3>
+<p>To fix a memory leak, you first need to understand what it is. By definition, memory leaks occur when a program allocates memory but fails to release it after use. Most of you might know this term from C or C++, since those languages don't have a <a href="https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)">garbage collector (GC)</a>. But in our case, we were using a JavaScript runtime, which does implement it. So why was it possible to have a memory leak here? The fact that high-level languages have GC is a frequent source of confusion: it can give developers the false impression that they don't need to worry about memory management.</p>
+<p>But they do. The reason is <em>lingering references</em>. Let me explain:</p>
+<p>The most common GC algorithm is <a href="https://en.wikipedia.org/wiki/Tracing_garbage_collection#Na%C3%AFve_mark-and-sweep">Mark-and-Sweep</a>. In essence, at the start of a program, a <em>root-set</em> is created which contains references to root objects. Root objects are starting points of the program such as global variables and stack variables &mdash; anything the program can directly reach without following pointers. Given this, the algorithm is very simple:</p>
+<ol>
+<li>When an object is created, its parent references it and it's marked as in use.</li>
+<li>Deleting an object removes its reference from the parent, marking it as unused.</li>
+<li>Periodically, the GC traverses reference trees, deallocating unreachable (unmarked) objects.</li>
+</ol>
+<p>Therefore, to have a memory leak, we need to always have a reference pointed to an object. The cases where this holds true are:</p>
+<ol>
+<li>Circular references: an object A points to an object B, and at the same time B points to A. This means both A and B always have a reference pointed at them, marking them as "in use" by the GC.</li>
+<li>Adding objects to root objects without removing them, like a list that keeps growing.</li>
+</ol>
+<p>In our case, the issue lay in the latter. At that time, we were tracking requests using Sentry. Because Sentry by default didn't provide the details that we needed, we had to add custom tags to each log message.</p>
+<pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> logger <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@lib/logger&quot;</span>;
+<span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">Sentry</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@sentry/bun&quot;</span>;
 
-                <p>
-                The most common GC algorithm is <a href="https://en.wikipedia.org/wiki/Tracing_garbage_collection#Na%C3%AFve_mark-and-sweep">Mark-and-Sweep</a>.
-                In essence, at the start of a program, a <em>root-set</em> is created which contains references to root objects.
-                Root objects are starting points of the program such as global variables, stack variables — anything the program
-                can directly reach without following pointers. Given this, the algorithm is very simple:
-                <ol>
-                <li>When an object is created, its parent references it and it’s marked as in use.</li>
-                <li>Deleting an object removes its reference from the parent, marking it as unused.</li>
-                <li>Periodically, the GC traverses reference trees, deallocating unreachable (unmarked) objects.</li>
-                </ol>
-                Therefore, to have a memory leak, we need to always have a reference pointed to an object.
-                The cases where this holds true are:
-                <ol>
-                <li>Circular references: an object A points to an object B, and at the same time B points to A. This means both A and B always have a reference
-                pointed at them, marking them as "in use" by the GC.</li>
-                <li>Adding objects to root objects without removing them, like a list that keeps growing.</li>
-                </ol>
-                In our case, the issue lay in the latter. At that time, we were tracking requests using Sentry.
-                Because Sentry by default didn't provide the details that we needed, we had to add custom tags to each log message.
-<pre><code>import logger from "@lib/logger";
-import * as Sentry from "@sentry/bun";
-
-function addLoggingArgsToSentry(args: { [key: string]: any }) {
-    Object.entries(args).forEach(([key, value]) => {
-        if (key !== "message") {
-        	Sentry.setTag(key, value); // memleak🚰
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">addLoggingArgsToSentry</span>(<span class="hljs-params">args</span>) {
+    <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">entries</span>(args).<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">[key, value]</span>) =&gt;</span> {
+        <span class="hljs-keyword">if</span> (key !== <span class="hljs-string">&quot;message&quot;</span>) {
+            <span class="hljs-title class_">Sentry</span>.<span class="hljs-title function_">setTag</span>(key, value); <span class="hljs-comment">// memleak</span>
         }
     });
 }</code></pre>
-				<p>
-				The dependency Sentry object was a global. Calling <code>Sentry.setTag(key, value)</code> increased the Sentry object size upon each
-				request, resulting in a memory leak! Migrating our logs to Grafana solved this issue. Easy peasy.
-				</p>
-				<h3>
-					Improving the HTTP server's performance
-				</h3>
-				<p>
-					Fixing the memory leak was good, but we could do better.
-					While Next.js is convenient for quickly bootstrapping and deploying proof of concepts through excellent integration with Vercel,
-					we had to consider the following:
-					<br>
-					While our HTTP server included just a few lines of code:
-				</p>
-				<ol>
-					<li>Next.js comes with its own “batteries included” handlers in /_next, plus a <a href="https://security.snyk.io/package/npm/next">long security baggage</a>.</li>
-					<li>Awkward routing: we had to find "hacky" ways to override the file-based routing logic when handling subdomains like <code>https://docs.wal.app</code>.</li>
-					<li>Vercel did not support <a href="https://bun.sh">Bun</a> at the time, an alternative to Node.js with extraordinary performance.</li>
-					<li>A lot of <a href="https://security.snyk.io/package/npm/next">security issues</a>. Remember <b>CVE-2025-29927</b>?</li>
-				</ol>
-				<p>
-					So migrating to Bun as a package manager, runtime, and HTTP server improved both our performance and the readability of our code.
-					The migration was simple, because Bun supports most Node.js APIs and package managers.
-				</p>
-				<h3>
-					Results
-				</h3>
-				<p>
-					Following these updates, we noticed the following improvements:
-				</p>
-				<ol>
-					<li>During the first 12 hours after mainnet launch, we received 845.31k hits.</li>
-					<li>CPU usage stable at ~2%, while memory usage stabilized at ~16-18%.</li>
-					<li>Our backend servers could now handle 3000 req/sec (compared to 1500 req/sec that we would handle initially on prod data).</li>
-					<li>Average response time dropped to 0.5 sec, with p99 being under 1 second.</li>
-					<li><b>Costs</b>: For each pod, using 1 core CPU & 1G RAM, our node was 16 cores & 128G RAM.
-						Using the c4-highram-16 compute engine pricing at $1.04/hr, we averaged around $760 a month,
-						so 12 pods were about 12/16 * 760 = $570 a month (compared to $30,000 that we had initially). That is 12*($30,000-$570) = $353,160 in a year!</li>
-					<li>We experienced no downtime whatsoever, even many months after launch!</li>
-				</ol>
-				<p>
-					With these fixes in place, we were finally set to launch—no longer worried about NFT airdrop traffic spikes or dreaded hosting invoices!
-				</p>
-                <h3>
-                    Why didn't we do this from the start?
-                </h3>
-                <p>
-                	Because <a href="https://vercel.com/docs/functions">serverless</a>!
-                 	Our initial setup was running on Vercel, which was expensive and infrastructure management was not under our own control.
-                  	Because we wanted to be in complete control (and responsible) for how our servers scaled, we decided to migrate to a Kubernetes cluster.
-                   	This meant that we migrated from a stateless environment (serverless) to a stateful (Kubernetes) one. i.e.:
-                </p>
-                <ul>
-                	<li>Memory leaks were hidden because servers were spawning and restarting automatically, masking the RAM usage accumulation.</li>
-                    <li>Next.js goes hand in hand with Vercel, using the <a href="https://vercel.com/docs/functions/runtimes/edge">edge runtime</a>,
-	                    where the observed performance was sufficient for the initial steps of the project.</li>
-                </ul>
-                <p>
-                    Overall, this was an interesting experience. Tackling challenges like these is what keeps our work exciting!
-                </p>
-                <p class="back-link">
-                    <a href="./index.html">&larr; All articles</a>
-                </p>
-            </main>
-            <br/>
-            <br/>
-            <footer>
-                <p>&copy; Alex Tzimas 2026</p>
-            </footer>
-        </div>
-    </body>
+<p>The dependency Sentry object was a global. Calling <code>Sentry.setTag(key, value)</code> increased the Sentry object size upon each request, resulting in a memory leak! Migrating our logs to Grafana solved this issue. Easy peasy.</p>
+<h3>Improving the HTTP server's performance</h3>
+<p>Fixing the memory leak was good, but we could do better. While Next.js is convenient for quickly bootstrapping and deploying proof of concepts through excellent integration with Vercel, we had to consider the following:</p>
+<ol>
+<li>Next.js comes with its own "batteries included" handlers in /_next, plus a <a href="https://security.snyk.io/package/npm/next">long security baggage</a>.</li>
+<li>Awkward routing: we had to find "hacky" ways to override the file-based routing logic when handling subdomains like <code>https://docs.wal.app</code>.</li>
+<li>Vercel did not support <a href="https://bun.sh">Bun</a> at the time, an alternative to Node.js with extraordinary performance.</li>
+<li>A lot of <a href="https://security.snyk.io/package/npm/next">security issues</a>. Remember <b>CVE-2025-29927</b>?</li>
+</ol>
+<p>So migrating to Bun as a package manager, runtime, and HTTP server improved both our performance and the readability of our code. The migration was simple, because Bun supports most Node.js APIs and package managers.</p>
+<h3>Results</h3>
+<p>Following these updates, we noticed the following improvements:</p>
+<ol>
+<li>During the first 12 hours after mainnet launch, we received 845.31k hits.</li>
+<li>CPU usage stable at ~2%, while memory usage stabilized at ~16-18%.</li>
+<li>Our backend servers could now handle 3000 req/sec (compared to 1500 req/sec that we would handle initially on prod data).</li>
+<li>Average response time dropped to 0.5 sec, with p99 being under 1 second.</li>
+<li><b>Costs</b>: For each pod, using 1 core CPU &amp; 1G RAM, our node was 16 cores &amp; 128G RAM. Using the c4-highram-16 compute engine pricing at $1.04/hr, we averaged around $760 a month, so 12 pods were about 12/16 * 760 = $570 a month (compared to $30,000 that we had initially). That is 12*($30,000-$570) = <span class="em-accent">$353,160 in a year!</span></li>
+<li>We experienced no downtime whatsoever, even many months after launch!</li>
+</ol>
+<p>With these fixes in place, we were finally set to launch&mdash;no longer worried about NFT airdrop traffic spikes or dreaded hosting invoices!</p>
+<h3>Why didn't we do this from the start?</h3>
+<p>Because <a href="https://vercel.com/docs/functions">serverless</a>! Our initial setup was running on Vercel, which was expensive and infrastructure management was not under our own control. Because we wanted to be in complete control (and responsible) for how our servers scaled, we decided to migrate to a Kubernetes cluster. This meant that we migrated from a stateless environment (serverless) to a stateful (Kubernetes) one. i.e.:</p>
+<ul>
+<li>Memory leaks were hidden because servers were spawning and restarting automatically, masking the RAM usage accumulation.</li>
+<li>Next.js goes hand in hand with Vercel, using the <a href="https://vercel.com/docs/functions/runtimes/edge">edge runtime</a>, where the observed performance was sufficient for the initial steps of the project.</li>
+</ul>
+<p>Overall, this was an interesting experience. Tackling challenges like these is what keeps our work exciting!</p>
+</div>
+<p class="backrow"><a class="backlink" href="./index.html">&larr; all articles</a></p>
+        </main>
+        <footer class="sitefooter">&copy; Alex Tzimas 2026</footer>
+    </div>
+</body>
 </html>

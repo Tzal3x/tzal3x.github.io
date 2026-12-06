@@ -1,236 +1,172 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <title>About Me | Alex Tzimas</title>
-        <link rel="stylesheet" href="terminal.min.css" />
-        <link rel="stylesheet" href="style.css" />
-        <!-- Theme: apply the saved choice before first paint (no flash),
-             then theme.js adds the system/light/dark control to the nav. -->
-        <script>
-            (function () {
-                try {
-                    var t = localStorage.getItem("theme");
-                    document.documentElement.dataset.theme =
-                        t === "light" || t === "dark" ? t : "system";
-                } catch (e) {
-                    document.documentElement.dataset.theme = "system";
-                }
-            })();
-        </script>
-        <script src="theme.js" defer></script>
-        <link rel="icon" href="favicon.svg" />
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta
-            name="description"
-            content="Education, career timeline and contact details of Alex Tzimas, software engineer."
-        />
-        <link rel="canonical" href="https://tzal3x.github.io/about.html" />
-
-        <!-- Open Graph / social sharing -->
-        <meta property="og:type" content="profile" />
-        <meta property="og:site_name" content="Alex Tzimas" />
-        <meta property="og:title" content="About Me | Alex Tzimas" />
-        <meta
-            property="og:description"
-            content="Education, career timeline and contact details of Alex Tzimas, software engineer."
-        />
-        <meta property="og:url" content="https://tzal3x.github.io/about.html" />
-        <meta
-            property="og:image"
-            content="https://tzal3x.github.io/images/og-card.png"
-        />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta
-            property="og:image:alt"
-            content="Alex Tzimas — Software Engineer, Zurich, Switzerland"
-        />
-        <meta property="og:locale" content="en_US" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="About Me | Alex Tzimas" />
-        <meta
-            name="twitter:description"
-            content="Education, career timeline and contact details of Alex Tzimas, software engineer."
-        />
-        <meta
-            name="twitter:image"
-            content="https://tzal3x.github.io/images/og-card.png"
-        />
-
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "Person",
-                "name": "Alex Tzimas",
-                "url": "https://tzal3x.github.io/about.html",
-                "image": "https://tzal3x.github.io/images/me-gbc-filter.png",
-                "jobTitle": "Software Engineer",
-                "worksFor": { "@type": "Organization", "name": "Mysten Labs" },
-                "address": {
-                    "@type": "PostalAddress",
-                    "addressLocality": "Zurich",
-                    "addressCountry": "CH"
-                },
-                "alumniOf": [
-                    {
-                        "@type": "CollegeOrUniversity",
-                        "name": "Athens University of Economics and Business"
-                    }
-                ],
-                "sameAs": [
-                    "https://github.com/tzal3x",
-                    "https://www.linkedin.com/in/alexandros-tzimas-247b0a15a/"
-                ]
+<head>
+    <title>About Me | Alex Tzimas</title>
+    <link rel="preload" href="fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/jetbrains-mono-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Theme: apply the saved choice before first paint (no flash),
+         then theme.js wires the sys/light/dark control in the nav. -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                document.documentElement.dataset.theme =
+                    t === "light" || t === "dark" ? t : "system";
+            } catch (e) {
+                document.documentElement.dataset.theme = "system";
             }
-        </script>
-    </head>
-    <body>
-        <a class="skip-link" href="#main">Skip to content</a>
-        <div class="root">
-            <header>
-                <img
-                    class="profile-photo"
-                    src="images/me-gbc-filter.png"
-                    alt="Alex Tzimas"
-                    width="120"
-                    height="120"
-                />
-                <h1 class="terminal-prompt">Alex Tzimas</h1>
-            </header>
-            <div class="container">
-                <nav aria-label="Primary">
-                    <ul>
-                        <!-- TODO - include CV too! -->
-                        <li><a href="./index.html">Home</a></li>
-                        <li><a href="./about.html" aria-current="page">About Me</a></li>
-                        <li><a href="./resources.html">Resources & Good reads</a></li>
-                    </ul>
-                </nav>
+        })();
+    </script>
+    <script src="theme.js" defer></script>
+    <link rel="icon" href="favicon.svg" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Education, career timeline and contact details of Alex Tzimas, software engineer." />
+    <link rel="canonical" href="https://tzal3x.github.io/about.html" />
+
+    <!-- Open Graph / social sharing -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Alex Tzimas" />
+    <meta property="og:title" content="About Me | Alex Tzimas" />
+    <meta property="og:description" content="Education, career timeline and contact details of Alex Tzimas, software engineer." />
+    <meta property="og:url" content="https://tzal3x.github.io/about.html" />
+    <meta property="og:image" content="https://tzal3x.github.io/images/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Alex Tzimas — Software Engineer, Zurich, Switzerland" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="About Me | Alex Tzimas" />
+    <meta name="twitter:description" content="Education, career timeline and contact details of Alex Tzimas, software engineer." />
+    <meta name="twitter:image" content="https://tzal3x.github.io/images/og-card.png" />
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Alex Tzimas",
+    "url": "https://tzal3x.github.io/about.html",
+    "image": "https://tzal3x.github.io/images/me-gbc-filter.png",
+    "jobTitle": "Software Engineer",
+    "worksFor": {
+        "@type": "Organization",
+        "name": "Anyflo"
+    },
+    "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Zurich",
+        "addressCountry": "CH"
+    },
+    "alumniOf": [
+        {
+            "@type": "CollegeOrUniversity",
+            "name": "Athens University of Economics and Business"
+        }
+    ],
+    "sameAs": [
+        "https://github.com/tzal3x",
+        "https://www.linkedin.com/in/alexandros-tzimas-247b0a15a/"
+    ]
+}
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="sitewrap">
+        <nav class="topnav" aria-label="Primary">
+            <a href="./index.html" class="brand">~/alex-tzimas</a>
+            <a href="./index.html" class="nlink">home</a>
+            <a href="./about.html" class="nlink" aria-current="page">about</a>
+            <a href="./resources.html" class="nlink">resources</a>
+            <div class="tt" role="group" aria-label="Color theme">
+                <button type="button" data-theme-value="system">sys</button>
+                <button type="button" data-theme-value="light">light</button>
+                <button type="button" data-theme-value="dark">dark</button>
             </div>
-            <main id="main" class="sections-grid container">
-                <div class="wrapper">
-                    <section>
-                        <h2 class="intro-title">About me</h2>
-                        <p>
-                            This is a timeline of my education and career as a
-                            software engineer.
-                            <br /><br />
-                            Starting from my B.Sc. in Statistics, at first
-                            everything revolved around data science and math,
-                            but it wasn't until my M.Sc. in Computer Science,
-                            and my first role in a startup where CS was where I
-                            found what really suited me.
-                            <br /><br />
-                            From there on, I've been working as a full stack
-                            software engineer, with a focus on backend
-                            development. Currently, I am working at Mysten Labs,
-                            a startup that created the Sui blockchain, and aims
-                            to onboard the next generation of web3 applications.
-                        </p>
-                        <div class="table-wrap">
-                            <table>
-                                <caption>
-                                    Education & Career Path
-                                </caption>
-                                <thead>
-                                    <tr>
-                                        <th>When</th>
-                                        <th>Where</th>
-                                        <th>Role</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>Sept. 2023 - Now</td>
-                                        <td>Mysten Labs</td>
-                                        <td>Full Stack Software Engineer</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Sept. 2022 - June 2023</td>
-                                        <td>Hellenic Armed Forces</td>
-                                        <td>Military Service</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Mar. 2021 - Sept. 2022</td>
-                                        <td>Programize LLC</td>
-                                        <td>Software Engineer</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Nov. 2020 - Mar. 2021</td>
-                                        <td>Metis Cybertechnology</td>
-                                        <td>Machine Learning Engineer (short stint)</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Jan. 2020 - Nov. 2020</td>
-                                        <td>VAIX - A SportsRadar company</td>
-                                        <td>Machine Learning Engineer</td>
-                                    </tr>
-                                    <tr>
-                                        <td>2018-2019</td>
-                                        <td>
-                                            Athens University of Economics and
-                                            Business
-                                        </td>
-                                        <td>M.Sc. Computer Science</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Summer 2018</td>
-                                        <td>National Bank of Greece</td>
-                                        <td>Data Science Intern</td>
-                                    </tr>
-                                    <tr>
-                                        <td>2014-2018</td>
-                                        <td>
-                                            Athens University of Economics and
-                                            Business
-                                        </td>
-                                        <td>B.Sc. Statistics</td>
-                                    </tr>
-                                </tbody>
-                                <tfoot>
-                                    <tr>
-                                        <th colspan="3">
-                                            <a
-                                                href="./alex_tzimas_resume.pdf"
-                                                target="_blank"
-                                                >See Detailed CV</a
-                                            >
-                                        </th>
-                                    </tr>
-                                </tfoot>
-                            </table>
-                        </div>
-                    </section>
-                    <section>
-                        <h2 class="intro-title">Contact & social</h2>
-                        <p>Looking to get in touch? You can find me at:</p>
-                        <ul class="intro-description contact-list">
-                            <li>
-                                Github:
-                                <a href="https://github.com/tzal3x">tzal3x</a>
-                            </li>
-                            <li>
-                                LinkedIn:
-                                <a
-                                    href="https://www.linkedin.com/in/alexandros-tzimas-247b0a15a/"
-                                    >Alexandros Tzimas</a
-                                >
-                            </li>
-                            <li>
-                                Email:
-                                <a href="mailto:tzalex@outlook.com.gr"
-                                    >tzalex@outlook.com.gr</a
-                                >
-                            </li>
-                            <li>Fax: just kidding :-)</li>
-                        </ul>
-                    </section>
-                </div>
-            </main>
-            <footer>
-                <p>&copy; Alex Tzimas 2026</p>
-            </footer>
-        </div>
-    </body>
+        </nav>
+        <header class="masthead">
+            <figure class="blueprint duotone">
+                <img src="images/me-gbc-filter.webp" alt="Alex Tzimas" width="128" height="128" fetchpriority="high" />
+                <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            </figure>
+            <div>
+                <div class="prompt">$ whoami<span class="caret"></span></div>
+                <h1>Alex Tzimas</h1>
+                <div class="sub">software engineer &middot; zurich, switzerland</div>
+            </div>
+        </header>
+        <hr class="mastrule" />
+        <main id="main">
+
+<section>
+    <div class="kicker">01 &middot; about me</div>
+    <hr class="rule" />
+    <div class="bio">
+        <p>This is a timeline of my education and career as a software engineer.</p>
+        <p>Starting from my B.Sc. in Statistics, at first everything revolved around data science and math, but it wasn't until my M.Sc. in Computer Science, and my first role in a startup where CS was where I found what really suited me.</p>
+        <p>From there on, I've been working as a full stack software engineer, with a focus on backend development. Currently, I am working at Anyflo, building a neutral orchestration layer for stablecoin payments. Before that, I spent three years at Mysten Labs, the company behind the Sui blockchain.</p>
+    </div>
+</section>
+<section>
+    <div class="kicker">02 &middot; education &amp; career</div>
+    <hr class="rule" />
+    <div class="blueprint">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <header class="plate-head">
+            <span class="plate-title">Education &amp; Career Path</span>
+            <span class="plate-cell">2014 &mdash; now</span>
+        </header>
+        <div class="tl-head" aria-hidden="true"><span>When</span><span>Where</span><span>Role</span></div>
+            <ol class="timeline">
+                <li><details>
+                    <summary><span class="tl-when">Sept. 2026 &ndash; Now</span><span class="tl-where">Anyflo</span><span class="tl-role">Software Engineer</span></summary>
+                    <div class="tl-body"><ul><li>Building a neutral orchestration layer for stablecoin payments from the ground up.</li></ul><a class="tl-link" href="https://anyflo.io" target="_blank" rel="noopener">anyflo.io &rarr;</a></div>
+                </details></li>
+                <li><details>
+                    <summary><span class="tl-when">Sept. 2023 &ndash; Sept. 2026</span><span class="tl-where">Mysten Labs</span><span class="tl-role">Full Stack Software Engineer</span></summary>
+                    <div class="tl-body"><ul><li>Core contributor to <a href="https://github.com/MystenLabs/walrus-sites" target="_blank" rel="noopener">Walrus Sites</a>, a decentralized hosting platform built on Sui and Walrus. Drove the project from development to mainnet, now serving 250K unique visitors and 9.4M requests per month with zero downtime across 1.5+ years of continuous deployment.</li><li>Led a sub-team of 4 engineers focused on system architecture, owning the review and design of both internal and partner solutions at scale.</li><li>Built client-side Sui object management tooling to optimize object handling during transaction building and execution, increasing throughput of client requests.</li><li>Developed and maintained tools and SDKs for Sui DeFi builders, including the Hashi TypeScript SDK (creator), the DeepBook sandbox environment (contributor), and other high-performance utilities focused on usability and developer ergonomics.</li></ul><a class="tl-link" href="https://www.mystenlabs.com" target="_blank" rel="noopener">mystenlabs.com &rarr;</a></div>
+                </details></li>
+                <li><details>
+                    <summary><span class="tl-when">Sept. 2022 &ndash; June 2023</span><span class="tl-where">Hellenic Armed Forces</span><span class="tl-role">Military Service</span></summary>
+                    <div class="tl-body"><ul><li>Military service to the Hellenic Armed Forces in Cyprus.</li></ul><a class="tl-link" href="https://www.army.gr" target="_blank" rel="noopener">army.gr &rarr;</a></div>
+                </details></li>
+                <li><details>
+                    <summary><span class="tl-when">Mar. 2021 &ndash; Sept. 2022</span><span class="tl-where">Programize LLC</span><span class="tl-role">Software Engineer</span></summary>
+                    <div class="tl-body"><ul><li>Engineered scalable data ingestion pipelines for ActionIQ, a NYC-based enterprise client, enabling reliable processing of terabytes of data across large-scale customer deployments.</li><li>Spearheaded a full rewrite of a React Native application into native iOS, delivering a codebase of over 15,000 lines of code from the ground up.</li><li>Streamlined internal company workflows by applying operations research methodologies, reducing manual overhead and improving process efficiency.</li></ul><a class="tl-link" href="https://www.linkedin.com/company/programize-llc" target="_blank" rel="noopener">Programize on LinkedIn &rarr;</a></div>
+                </details></li>
+                <li><details>
+                    <summary><span class="tl-when">Nov. 2020 &ndash; Mar. 2021</span><span class="tl-where">Metis Cybertechnology</span><span class="tl-role">Machine Learning Engineer (short stint)</span></summary>
+                    <div class="tl-body"><ul><li>Led a refactoring of a conversational chatbot application, improving maintainability and scalability through a modular architecture redesign.</li><li>Engineered and optimized NLP (Natural Language Processing) pipelines to enhance the chatbot&#39;s language understanding, enabling more accurate and context-aware responses.</li><li>Applied machine learning techniques to streaming maritime sensor data to predict CO2 emissions of ferries.</li></ul><a class="tl-link" href="https://www.metis.tech" target="_blank" rel="noopener">metis.tech &rarr;</a></div>
+                </details></li>
+                <li><details>
+                    <summary><span class="tl-when">Jan. 2020 &ndash; Nov. 2020</span><span class="tl-where">VAIX &ndash; A Sportradar company</span><span class="tl-role">Machine Learning Engineer</span></summary>
+                    <div class="tl-body"><ul><li>Developed and deployed REST APIs, processing modules and ML models.</li><li>Built KPI dashboards and optimized critical SQL queries by up to 85%, reducing runtimes from hours to minutes for daily recurring workloads and cutting cloud hosting costs.</li><li>Streamlined database query efficiency, enabling high-frequency daily pipelines to run reliably without resource bottlenecks.</li></ul><a class="tl-link" href="https://sportradar.com/content-hub/news/sportradar-acquires-vaix-a-pioneer-in-developing-ai-solutions-for-the-igaming-industry/" target="_blank" rel="noopener">VAIX at Sportradar &rarr;</a></div>
+                </details></li>
+                <li class="tl-row"><span class="tl-when">2018&ndash;2019</span><span class="tl-where"><a href="https://www.aueb.gr" target="_blank" rel="noopener">Athens University of Economics and Business</a></span><span class="tl-role">M.Sc. Computer Science</span></li>
+                <li><details>
+                    <summary><span class="tl-when">Summer 2018</span><span class="tl-where">National Bank of Greece</span><span class="tl-role">Data Science Intern</span></summary>
+                    <div class="tl-body"><ul><li>Developed an early-warning system capable of predicting the future behavior of the bank&#39;s clients, processing big data and building the corresponding models, mostly with machine learning methods such as artificial neural networks.</li></ul><a class="tl-link" href="https://www.nbg.gr" target="_blank" rel="noopener">nbg.gr &rarr;</a></div>
+                </details></li>
+                <li class="tl-row"><span class="tl-when">2014&ndash;2018</span><span class="tl-where"><a href="https://www.aueb.gr" target="_blank" rel="noopener">Athens University of Economics and Business</a></span><span class="tl-role">B.Sc. Statistics</span></li>
+            </ol>
+        <div class="plate-foot"><a class="cvlink" href="./alex_tzimas_resume.pdf" target="_blank" rel="noopener">$ open detailed-cv.pdf &rarr;</a></div>
+    </div>
+</section>
+<section>
+    <div class="kicker">03 &middot; contact &amp; social</div>
+    <hr class="rule" />
+    <p>Looking to get in touch? You can find me at:</p>
+    <ul class="contact-list">
+        <li><span class="lbl">github&nbsp;&nbsp;&nbsp;&rsaquo;</span> <a href="https://github.com/tzal3x">tzal3x</a></li>
+        <li><span class="lbl">linkedin&nbsp;&rsaquo;</span> <a href="https://www.linkedin.com/in/alexandros-tzimas-247b0a15a/">Alexandros Tzimas</a></li>
+        <li><span class="lbl">email&nbsp;&nbsp;&nbsp;&nbsp;&rsaquo;</span> <a href="mailto:alex@tzimas.dev">alex@tzimas.dev</a></li>
+        <li><span class="lbl">fax&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&rsaquo;</span> <span class="plain">just kidding :-)</span></li>
+    </ul>
+</section>
+        </main>
+        <footer class="sitefooter">&copy; Alex Tzimas 2026</footer>
+    </div>
+</body>
 </html>
