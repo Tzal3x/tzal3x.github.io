@@ -32,6 +32,24 @@
             });
         });
         sync();
+        startClocks();
+    }
+    // Zurich <-> Athens local time in the masthead. Hidden without JS.
+    function startClocks() {
+        var box = document.querySelector(".clocks");
+        if (!box || !window.Intl) return;
+        var els = Array.prototype.slice.call(box.querySelectorAll("time[data-tz]"));
+        function tick() {
+            var now = new Date();
+            els.forEach(function (el) {
+                el.textContent = now.toLocaleTimeString("en-GB", {
+                    timeZone: el.dataset.tz, hour: "2-digit", minute: "2-digit"
+                });
+            });
+            setTimeout(tick, 60000 - (now.getTime() % 60000));
+        }
+        tick();
+        box.hidden = false;
     }
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", init);
