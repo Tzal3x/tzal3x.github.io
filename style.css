@@ -332,7 +332,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 }
 
 /* ---- layout ---- */
-.sitewrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+.sitewrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
 .skip-link { position: absolute; left: -9999px; top: 0; z-index: 10; padding: 8px 12px;
   background: var(--color-text); color: var(--color-bg); text-decoration: none; }
 .skip-link:focus { left: 8px; top: 8px; }
@@ -380,10 +380,10 @@ main section + section { margin-top: 52px; }
 .kicker { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--color-accent-700); font-weight: 500; }
 .rule { height: 1px; border: 0; background: var(--color-divider); margin: 12px 0 20px; }
-.lead { font-size: 18px; line-height: 1.7; max-width: 64ch; margin: 0; }
-.sectionnote { max-width: 64ch; margin: 0 0 22px;
+.lead { font-size: 18px; line-height: 1.7; margin: 0; }
+.sectionnote { margin: 0 0 22px;
   color: color-mix(in srgb, var(--color-text) 72%, transparent); }
-.bio { max-width: 64ch; font-size: 16px; line-height: 1.72; }
+.bio { font-size: 17px; line-height: 1.72; }
 .bio p { margin: 0 0 16px; }
 .bio p:last-child { margin: 0; }
 
@@ -422,7 +422,7 @@ main section + section { margin-top: 52px; }
 .cvlink:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---- career timeline: native <details>, no JS ---- */
-.tl-head, .timeline summary, .tl-row { display: grid; grid-template-columns: 13em minmax(0,1fr) minmax(0,1fr) 1.4em;
+.tl-head, .timeline summary, .tl-row { display: grid; grid-template-columns: 11rem minmax(0,1fr) minmax(0,1fr) 1.4em;
   gap: 0 16px; align-items: baseline; padding: 10px 16px; }
 .tl-head { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500;
   color: color-mix(in srgb, var(--color-text) 60%, transparent); border-bottom: 1px solid var(--color-divider); }
@@ -441,7 +441,7 @@ main section + section { margin-top: 52px; }
 .tl-row a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-divider);
   text-underline-offset: 3px; }
 .tl-row a:hover { color: var(--color-accent); text-decoration-color: currentColor; }
-.tl-body { padding: 2px 16px 16px calc(13em + 32px); line-height: 1.6;
+.tl-body { padding: 2px 16px 16px calc(11rem + 32px); line-height: 1.6;
   color: color-mix(in srgb, var(--color-text) 85%, transparent); }
 .tl-body p { margin: 0 0 8px; }
 .tl-body ul { margin: 0 0 10px; padding-left: 18px; }
@@ -483,11 +483,11 @@ main section + section { margin-top: 52px; }
   color: var(--color-accent-700); margin-top: 22px; }
 .arttitle { font-family: var(--font-heading); font-weight: 600;
   font-size: clamp(32px, 5.5vw, 44px); line-height: 1.06; letter-spacing: -0.01em;
-  margin: 10px 0 0; max-width: 24ch; }
+  margin: 10px 0 0; text-wrap: balance; }
 .artrule { height: 1px; border: 0; background: var(--color-divider); margin: 22px 0 26px; }
 .backrow { margin-top: 40px; }
 
-.prose { font-size: 16px; line-height: 1.72; color: var(--color-text); max-width: 72ch; }
+.prose { font-size: 17px; line-height: 1.72; color: var(--color-text); }
 .prose h3 { font-family: var(--font-heading); font-weight: 600; font-size: 23px;
   letter-spacing: -0.01em; margin: 34px 0 10px; }
 .prose p { margin: 0 0 16px; }
