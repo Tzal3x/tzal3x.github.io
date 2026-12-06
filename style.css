@@ -443,6 +443,7 @@ main section + section { margin-top: 52px; }
 .tl-row a:hover { color: var(--color-accent); text-decoration-color: currentColor; }
 .tl-body { padding: 2px 16px 16px calc(13em + 32px); line-height: 1.6;
   color: color-mix(in srgb, var(--color-text) 85%, transparent); }
+.tl-body p { margin: 0 0 8px; }
 .tl-body ul { margin: 0 0 10px; padding-left: 18px; }
 .tl-body li { margin: 4px 0; }
 .tl-body a { color: var(--color-accent); text-underline-offset: 3px; }
