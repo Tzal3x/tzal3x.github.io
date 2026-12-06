@@ -126,13 +126,13 @@
 <li>Adding objects to root objects without removing them, like a list that keeps growing.</li>
 </ol>
 <p>In our case, the issue lay in the latter. At that time, we were tracking requests using Sentry. Because Sentry by default didn't provide the details that we needed, we had to add custom tags to each log message.</p>
-<pre><code>import logger from "@lib/logger";
-import * as Sentry from "@sentry/bun";
+<pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> logger <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@lib/logger&quot;</span>;
+<span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">Sentry</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@sentry/bun&quot;</span>;
 
-function addLoggingArgsToSentry(args) {
-    Object.entries(args).forEach(([key, value]) => {
-        if (key !== "message") {
-            Sentry.setTag(key, value); // memleak
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">addLoggingArgsToSentry</span>(<span class="hljs-params">args</span>) {
+    <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">entries</span>(args).<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">[key, value]</span>) =&gt;</span> {
+        <span class="hljs-keyword">if</span> (key !== <span class="hljs-string">&quot;message&quot;</span>) {
+            <span class="hljs-title class_">Sentry</span>.<span class="hljs-title function_">setTag</span>(key, value); <span class="hljs-comment">// memleak</span>
         }
     });
 }</code></pre>

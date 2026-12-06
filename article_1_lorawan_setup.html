@@ -121,27 +121,27 @@
 <p>To test if a network works, you first need to start from the receiver. In my case, I would first need to set up the LoRaWAN gateway. If the gateway would work as expected, i.e. show up in The Things Network console and reply to status messages, then that would enable me to check if the end nodes work too.</p>
 <p>The first step was to assemble the gateway parts. Got one Raspberry Pi 4B and attached on top of it the RAK2245 HAT. Connected the antennae both for signal accumulation and gps and that was it. Then for the software part, I would have to follow the official <a href="https://docs.rakwireless.com/Product-Categories/WisLink/RAK2245-Pi-HAT/Quickstart/">quickstart guide of RakWireless</a>. The steps would be to install a headless <a href="https://www.raspbian.org/">Raspbian OS</a> to the Raspberry Pi, then ssh into it and install the RAK2245 HAT's software by cloning the repo and running the install script.</p>
 <p>So far so good, <i>or so I thought</i>! Having followed the instruction steps, <span class="em-accent">the gateway doesn't show up in the TTN console</span>. Time for some troubleshooting. I open up the good old <code>journalctl</code> and inspect my <code>ttn-gateway</code> service:</p>
-<pre><code>$ sudo journalctl -u ttn-gateway
-rak-gateway ttn-gateway[2890]: WARNING: [main] impossible to open /dev/ttyAMA0 for GPS sync (check permissions)
-(...)
-rak-gateway ttn-gateway[2890]: ERROR: [main] failed to start the concentrator</code></pre>
+<pre><code class="hljs language-console"><span class="hljs-meta">$</span> <span class="hljs-built_in">sudo</span> journalctl -u ttn-gateway
+<span class="out">rak-gateway ttn-gateway[2890]: WARNING: [main] impossible to open /dev/ttyAMA0 for GPS sync (check permissions)</span>
+<span class="out">(...)</span>
+<span class="out">rak-gateway ttn-gateway[2890]: ERROR: [main] failed to start the concentrator</span></code></pre>
 <p>Seems that the concentrator was not able to start due to a serial line error. <b>Pause</b>. To understand what needs to be checked next, I would have to find where the pins are defined in the <a href="https://github.com/fguiet/rak2245-lora-gateway">rak's repo</a>. Searching into the files I found out that this is done inside the <code>/opt/ttn-gateway/packet_forwarder/lora_pkt_fwd/start.sh</code>. Let's dive deeper:</p>
-<pre><code># Stop the automatic start of the service.
-sudo systemctl stop ttn-gateway.service
+<pre><code class="hljs language-console"><span class="hljs-comment"># Stop the automatic start of the service.</span>
+<span class="hljs-built_in">sudo</span> systemctl stop ttn-gateway.service
 
-# Check out the output of the packet forwarder
-sudo bash -x /opt/ttn-gateway/packet_forwarder/lora_pkt_fwd/start.sh
+<span class="hljs-comment"># Check out the output of the packet forwarder</span>
+<span class="hljs-built_in">sudo</span> bash -x /opt/ttn-gateway/packet_forwarder/lora_pkt_fwd/start.sh
 
-+ SX1301_RESET_BCM_PIN=22
-+ echo 22
-start.sh: line 6: echo: write error: Invalid argument
-+ echo out
-start.sh: line 7: /sys/class/gpio/gpio22/direction: No such file or directory
-+ echo 0
-start.sh: line 8: /sys/class/gpio/gpio22/value: No such file or directory
-...
-*** Beacon Packet Forwarder for Lora Gateway ***
-Version: 4.0.1</code></pre>
+<span class="out">+ SX1301_RESET_BCM_PIN=22</span>
+<span class="out">+ echo 22</span>
+<span class="out">start.sh: line 6: echo: write error: Invalid argument</span>
+<span class="out">+ echo out</span>
+<span class="out">start.sh: line 7: /sys/class/gpio/gpio22/direction: No such file or directory</span>
+<span class="out">+ echo 0</span>
+<span class="out">start.sh: line 8: /sys/class/gpio/gpio22/value: No such file or directory</span>
+<span class="out">...</span>
+<span class="out">*** Beacon Packet Forwarder for Lora Gateway ***</span>
+<span class="out">Version: 4.0.1</span></code></pre>
 <p>So the culprit to the problem seems to be that the GPIO <b>reset</b> pin is set to 22 incorrectly, leading to a misalignment between the two boards. To find the correct value of the Raspberry Pi's GPIO pin, I would need to check the <a href="https://docs.rakwireless.com/Product-Categories/WisLink/RAK2245-Pi-HAT/Datasheet/">official documentation for RAK2245</a>. Looking at page 5, the GPIO pin of Raspberry Pi that should be used is GPIO 17:</p>
 <figure>
   <span class="blueprint duotone" style="position:relative;display:block">
