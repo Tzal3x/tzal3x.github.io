@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
     <title>A LoRaWAN setup tale of spring 2024 | Alex Tzimas</title>
-    <link rel="stylesheet" href="industry.css" />
-    <link rel="stylesheet" href="site.css" />
+    <link rel="preload" href="fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/jetbrains-mono-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
     <!-- Theme: apply the saved choice before first paint (no flash),
          then theme.js wires the sys/light/dark control in the nav. -->
     <script>
@@ -47,7 +49,7 @@
     "@type": "BlogPosting",
     "headline": "A LoRaWAN setup tale of spring 2024",
     "description": "A struggling story of setting up a simple LoRaWAN network with a gateway and end nodes.",
-    "image": "https://tzal3x.github.io/images/rak2245-docs-screenshot-page-5.png",
+    "image": "https://tzal3x.github.io/images/rak2245-docs-screenshot-page-5.webp",
     "datePublished": "2024-04-01",
     "mainEntityOfPage": "https://tzal3x.github.io/article_1_lorawan_setup.html",
     "author": {
@@ -74,7 +76,7 @@
         </nav>
         <header class="masthead">
             <figure class="blueprint duotone">
-                <img src="images/me-gbc-filter.png" alt="Alex Tzimas" width="128" height="128" />
+                <img src="images/me-gbc-filter.webp" alt="Alex Tzimas" width="128" height="128" fetchpriority="high" />
                 <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
             </figure>
             <div>
@@ -143,7 +145,7 @@ Version: 4.0.1</code></pre>
 <p>So the culprit to the problem seems to be that the GPIO <b>reset</b> pin is set to 22 incorrectly, leading to a misalignment between the two boards. To find the correct value of the Raspberry Pi's GPIO pin, I would need to check the <a href="https://docs.rakwireless.com/Product-Categories/WisLink/RAK2245-Pi-HAT/Datasheet/">official documentation for RAK2245</a>. Looking at page 5, the GPIO pin of Raspberry Pi that should be used is GPIO 17:</p>
 <figure>
   <span class="blueprint duotone" style="position:relative;display:block">
-    <img src="images/rak2245-docs-screenshot-page-5.png" alt="RAK2245 screenshot of docs page 5" style="display:block;width:100%">
+    <img src="images/rak2245-docs-screenshot-page-5.webp" alt="RAK2245 screenshot of docs page 5" width="1486" height="512" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">
     <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
   </span>
   <figcaption>Screenshot from RAK2245's documentation, page 5.</figcaption>
