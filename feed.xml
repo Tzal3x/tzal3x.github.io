@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+    <title>Alex Tzimas</title>
+    <link>https://tzimas.dev/</link>
+    <description>Articles by Alex Tzimas, software engineer based in Zurich, Switzerland.</description>
+    <language>en</language>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://tzimas.dev/feed.xml" rel="self" type="application/rss+xml" />
+
+    <!-- New article: copy an <item>, put it at the top, update lastBuildDate. -->
+    <item>
+        <title>Cutting $350K/year in hosting costs</title>
+        <link>https://tzimas.dev/article_2_hosting_cost.html</link>
+        <guid isPermaLink="true">https://tzimas.dev/article_2_hosting_cost.html</guid>
+        <pubDate>Fri, 01 Aug 2025 00:00:00 GMT</pubDate>
+        <description>The challenge of improving our infrastructure performance and cost before a major launch.</description>
+    </item>
+    <item>
+        <title>A LoRaWAN setup tale of spring 2024</title>
+        <link>https://tzimas.dev/article_1_lorawan_setup.html</link>
+        <guid isPermaLink="true">https://tzimas.dev/article_1_lorawan_setup.html</guid>
+        <pubDate>Mon, 01 Apr 2024 00:00:00 GMT</pubDate>
+        <description>A struggling story of setting up a simple LoRaWAN network with a gateway and end nodes. How hard can it be?</description>
+    </item>
+</channel>
+</rss>

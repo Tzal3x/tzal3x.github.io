@@ -511,6 +511,8 @@ main section + section { margin-top: 52px; }
 .sitefooter { margin-top: 64px; padding: 30px 0 34px; border-top: 1px solid var(--color-divider);
   font-family: var(--font-mono); font-size: 12px;
   color: color-mix(in srgb, var(--color-text) 58%, transparent); }
+.sitefooter a { color: inherit; text-underline-offset: 3px; }
+.sitefooter a:hover { color: var(--color-accent); }
 
 /* ---- responsive & motion ---- */
 @media (max-width: 560px) {
