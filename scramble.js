@@ -1,6 +1,6 @@
 // Text effects: decode (random glyphs lock in left to right) and typewriter.
 // The masthead intro runs once per browser session; the <head> script adds
-// html.intro on that first page view so the name is hidden until it plays.
+// html.intro on that first page view and html.fx on every view.
 (function () {
     "use strict";
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -57,7 +57,6 @@
             });
         }, 400);
     } else {
-        root.classList.remove("intro");
         decodeTitle();
     }
 

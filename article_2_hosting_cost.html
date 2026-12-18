@@ -5,7 +5,7 @@
     <link rel="preload" href="fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/jetbrains-mono-regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=7" />
+    <link rel="stylesheet" href="style.css?v=8" />
     <!-- Theme: apply the saved choice before first paint (no flash),
          then theme.js wires the sys/light/dark control in the nav. -->
     <script>
@@ -17,15 +17,20 @@
             } catch (e) {
                 document.documentElement.dataset.theme = "system";
             }
+            // Text effects (scramble.js): hide animated text until it plays.
+            // Revealed after 4s anyway in case scramble.js fails to load.
             try {
-                if (!sessionStorage.getItem("intro") &&
-                    !matchMedia("(prefers-reduced-motion: reduce)").matches)
-                    document.documentElement.classList.add("intro");
+                var c = document.documentElement.classList;
+                if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                    c.add("fx");
+                    if (!sessionStorage.getItem("intro")) c.add("intro");
+                    setTimeout(function () { c.remove("fx", "intro"); }, 4000);
+                }
             } catch (e) {}
         })();
     </script>
     <script src="theme.js?v=2" defer></script>
-    <script src="scramble.js?v=2" defer></script>
+    <script src="scramble.js?v=3" defer></script>
     <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="Alex Tzimas" href="https://tzimas.dev/feed.xml" />
