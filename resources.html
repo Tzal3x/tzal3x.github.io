@@ -5,7 +5,7 @@
     <link rel="preload" href="fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/jetbrains-mono-regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=6" />
+    <link rel="stylesheet" href="style.css?v=7" />
     <!-- Theme: apply the saved choice before first paint (no flash),
          then theme.js wires the sys/light/dark control in the nav. -->
     <script>
@@ -17,10 +17,15 @@
             } catch (e) {
                 document.documentElement.dataset.theme = "system";
             }
+            try {
+                if (!sessionStorage.getItem("intro") &&
+                    !matchMedia("(prefers-reduced-motion: reduce)").matches)
+                    document.documentElement.classList.add("intro");
+            } catch (e) {}
         })();
     </script>
     <script src="theme.js?v=2" defer></script>
-    <script src="scramble.js?v=1" defer></script>
+    <script src="scramble.js?v=2" defer></script>
     <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="Alex Tzimas" href="https://tzimas.dev/feed.xml" />

@@ -523,3 +523,7 @@ main section + section { margin-top: 52px; }
   .caret { animation: none; }
   .nlink, .tt button, .artcard { transition: none; }
 }
+
+/* First page view of a session: hidden until scramble.js plays the intro. */
+.intro .masthead .prompt, .intro .masthead h1, .intro .arttitle { visibility: hidden; }
+.intro .masthead .prompt .caret { visibility: visible; }
