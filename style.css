@@ -527,3 +527,7 @@ main section + section { margin-top: 52px; }
 /* Hidden until scramble.js plays them (see the <head> script). */
 .fx .arttitle, .intro .masthead .prompt, .intro .masthead h1 { visibility: hidden; }
 .intro .masthead .prompt .caret { visibility: visible; }
+
+/* Large monitors: scale the whole layout up, keeping the same line length. */
+@media (min-width: 1800px) { html { zoom: 1.2; } }
+@media (min-width: 2400px) { html { zoom: 1.45; } }
